@@ -51,7 +51,9 @@
                 if (sessionStorage.getItem('vorden-moved') === latest) return;
                 sessionStorage.setItem('vorden-moved', latest);
               } catch (e) { return; }
-              location.replace('/?v=' + latest.slice(6, 14));
+              // A client on their personal link stays on it; everything else starts again from the front.
+              var where = location.pathname.indexOf('/c/') === 0 ? location.pathname : '/';
+              location.replace(where + '?v=' + latest.slice(6, 14));
             })
             .catch(function () {});
         };
@@ -72,6 +74,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-1b26680425d30e5b6b70dca2223d7033.js" defer></script><script src="/_expo/static/js/web/entry-d049369b6fcc99ce3f75a7218c1c1d73.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-46e2602a8d6fdfb666c5d47a0e1a8100.js" defer></script><script src="/_expo/static/js/web/entry-f624c33f78ea2e676602ad3091629565.js" defer></script>
 </body>
 </html>
