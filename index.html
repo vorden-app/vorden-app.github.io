@@ -33,6 +33,20 @@
     <link rel="manifest" href="/manifest.json" />
     <style>html, body { background: #0A0A0B; }</style>
     <script>
+      // Under /c/ is the clients' app: added to a home screen it gets its own name and opens at /c/,
+      // never at the owner's sign-in.
+      (function () {
+        if (!/^\/c(\/|$)/.test(location.pathname)) return;
+        var set = function (selector, attr, value) {
+          var el = document.querySelector(selector);
+          if (el) el.setAttribute(attr, value);
+        };
+        set('link[rel="manifest"]', 'href', '/manifest-client.json');
+        set('meta[name="apple-mobile-web-app-title"]', 'content', 'VORDEN Studio');
+        document.title = 'VORDEN Studio';
+      })();
+    </script>
+    <script>
       // A phone keeps the page it opened last time. When a newer version is online, move to it:
       // checked a moment after opening, every time the app comes back to the front, and when a
       // piece of the app fails to load. The new page is asked for by a new address, so the copy
@@ -52,7 +66,7 @@
                 sessionStorage.setItem('vorden-moved', latest);
               } catch (e) { return; }
               // A client on their personal link stays on it; everything else starts again from the front.
-              var where = location.pathname.indexOf('/c/') === 0 ? location.pathname : '/';
+              var where = /^\/c(\/|$)/.test(location.pathname) ? location.pathname : '/';
               location.replace(where + '?v=' + latest.slice(6, 14));
             })
             .catch(function () {});
@@ -74,6 +88,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-46e2602a8d6fdfb666c5d47a0e1a8100.js" defer></script><script src="/_expo/static/js/web/entry-f624c33f78ea2e676602ad3091629565.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-bf4acdbc11493dd2b0dd97e608143b09.js" defer></script><script src="/_expo/static/js/web/entry-b7a4b3dbd3d49aa3c4c5447587642729.js" defer></script>
 </body>
 </html>
